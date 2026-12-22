@@ -448,19 +448,17 @@ const serializedStructuredData = JSON.stringify(structuredData).replace(
   }
 
   .brand {
+    position: relative;
     display: inline-flex;
     justify-self: start;
-    align-items: flex-end;
     text-decoration: none;
   }
 
   .brand::after {
     content: "";
-    display: block;
-    width: 7px;
-    height: 7px;
-    margin: 0 0 1px -2px;
-    border-radius: 50%;
+    position: absolute;
+    inset: auto 4% -4px 0;
+    height: 3px;
     background: var(--signal);
   }
 
@@ -490,20 +488,18 @@ const serializedStructuredData = JSON.stringify(structuredData).replace(
     position: relative;
   }
 
-  .nav-link::before {
+  .nav-link::after {
     content: "";
     position: absolute;
-    right: calc(100% + 0.45rem);
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 50%;
+    inset: auto 0 0.25rem;
+    height: 2px;
     background: var(--signal);
-    transform: scale(0);
+    transform: scaleX(0);
     transition: transform 180ms ease;
   }
 
-  .nav-link:is(:hover, :focus-visible, .is-active)::before {
-    transform: scale(1);
+  .nav-link:is(:hover, :focus-visible, .is-active)::after {
+    transform: scaleX(1);
   }
 
   .header-contact {
