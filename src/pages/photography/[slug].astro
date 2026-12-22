@@ -127,7 +127,10 @@ const gallerySpotlight = await Promise.all(
     {
       gallery.length > 1 && (
         <section class="album-gallery panel reveal">
-          <div class="album-gallery__grid">
+          <div
+            class="album-gallery__grid"
+            style={{ "--columns": gallery.length }}
+          >
             {gallerySpotlight.map(({ image, label, spotlightSrc }) => (
               <figure class="album-gallery__item">
                 <button
@@ -141,7 +144,7 @@ const gallerySpotlight = await Promise.all(
                   <OptimizedImage
                     src={image}
                     alt={label}
-                    sizes="(min-width: 1200px) 280px, (min-width: 900px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    sizes="(min-width: 1200px) 610px, (min-width: 900px) 33vw, (min-width: 640px) 50vw, 100vw"
                     widths={[360, 520, 720, 960]}
                   />
                 </button>
@@ -201,11 +204,11 @@ const gallerySpotlight = await Promise.all(
   }
 
   .album-gallery {
-    padding: var(--panel-padding);
+    padding: 0;
   }
 
   .album-gallery__grid {
-    column-count: 3;
+    column-count: min(var(--columns), 3);
     column-gap: 0.85rem;
   }
 
@@ -215,8 +218,7 @@ const gallerySpotlight = await Promise.all(
     margin: 0;
     margin-bottom: 0.85rem;
     overflow: hidden;
-    border-radius: 8px;
-    border: 1px solid var(--line);
+
     background: var(--surface-strong);
   }
 
@@ -229,6 +231,11 @@ const gallerySpotlight = await Promise.all(
 
   .album-gallery__item :global(img) {
     height: auto;
+    transition: scale 400ms;
+  }
+
+  .spotlight-trigger:hover :global(img) {
+    scale: 1.035;
   }
 
   @media (max-width: 900px) {
@@ -237,7 +244,7 @@ const gallerySpotlight = await Promise.all(
     }
 
     .album-gallery__grid {
-      column-count: 2;
+      column-count: min(var(--columns), 2);
     }
   }
 

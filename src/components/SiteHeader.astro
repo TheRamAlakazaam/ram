@@ -1,16 +1,31 @@
 ---
+import Arrow from "@/components/Arrow.astro";
 import { pageCopy, siteConfig } from "@/data/site";
 
 const pathname = Astro.url.pathname;
+const contact = siteConfig.navigation.find((item) => item.href === "/contact");
 const themeToggleCopy = pageCopy.header.themeToggle;
 ---
 
 <header class="site-header">
   <div class="frame site-header__inner">
-    <a class="brand" href="/">
-      <span class="brand__copy">
-        <strong>{siteConfig.name}</strong>
-      </span>
+    <a class="brand" href="/" aria-label={pageCopy.home.heroTitle + " home"}>
+      <svg viewBox="0 0 94 32" width="88" height="30" aria-hidden="true">
+        <path
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M0 31V1h15c8 0 12 3.4 12 10 0 4.5-2.3 7.7-6.3 9.2L28 31h-9.7L12 21H8.5v10ZM8.5 8v6.3H15c4.5 0 4.5-6.3 0-6.3Z"
+        ></path>
+        <path
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M24 31 35.4 1h10.3L57 31h-9l-1.7-5H34.5L33 31Zm13-12h7l-3.5-10Z"
+        ></path>
+        <path
+          transform="translate(29 0)"
+          fill="currentColor"
+          d="M27 31V1h10l7 16L51 1h10v30h-8V14l-6 14h-6l-6-14v17Z"></path>
+      </svg>
     </a>
 
     <nav
@@ -20,24 +35,26 @@ const themeToggleCopy = pageCopy.header.themeToggle;
     >
       <ul class="nav-list">
         {
-          siteConfig.navigation.map((item) => {
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+          siteConfig.navigation
+            .filter((item) => item !== contact)
+            .map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
 
-            return (
-              <li>
-                <a
-                  class:list={["nav-link", { "is-active": isActive }]}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {item.label}
-                </a>
-              </li>
-            );
-          })
+              return (
+                <li>
+                  <a
+                    class:list={["nav-link", { "is-active": isActive }]}
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })
         }
       </ul>
     </nav>
@@ -78,6 +95,19 @@ const themeToggleCopy = pageCopy.header.themeToggle;
         </svg>
       </button>
 
+      {
+        contact && (
+          <a
+            href={contact.href}
+            class="header-contact"
+            aria-current={
+              pathname.startsWith(contact.href) ? "page" : undefined
+            }
+          >
+            {contact.label} <Arrow />
+          </a>
+        )
+      }
       <button
         class="mobile-nav-toggle"
         type="button"
@@ -93,7 +123,6 @@ const themeToggleCopy = pageCopy.header.themeToggle;
 
   <div id="mobile-navigation" class="mobile-drawer" data-mobile-drawer hidden>
     <nav aria-label={`${pageCopy.header.navigationAriaLabel} mobile`}>
-      <p class="mobile-drawer__title">{siteConfig.name}</p>
       <ul class="mobile-drawer__list">
         {
           siteConfig.navigation.map((item) => {
@@ -191,6 +220,9 @@ const themeToggleCopy = pageCopy.header.themeToggle;
       };
 
       setNavOpen(false);
+      window
+        .matchMedia("(max-width: 720px)")
+        .addEventListener("change", () => setNavOpen(false));
 
       navToggle.addEventListener("click", () => {
         setNavOpen(navToggle.getAttribute("aria-expanded") !== "true");

@@ -180,6 +180,9 @@ content:
           - name: heroTitle
             label: Hero title
             type: string
+          - name: intro
+            label: Homepage introduction
+            type: text
           - name: photosTitle
             label: Photos section title
             type: string

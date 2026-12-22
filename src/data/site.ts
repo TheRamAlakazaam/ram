@@ -60,6 +60,7 @@ type PageCopy = {
   home: {
     seoDescription: string;
     heroTitle: string;
+    intro: string;
     photosTitle: string;
     photosCtaLabel: string;
     writingTitle: string;

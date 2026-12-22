@@ -42,9 +42,10 @@
   "home": {
     "seoDescription": "Explore recent photography, writing, projects, and exhibitions from Houston-based web developer, creative strategist, and photographer Raul Martinez.",
     "heroTitle": "Raul Martinez",
-    "photosTitle": "Latest Photos",
+    "intro": "Photographer, creative strategist, and web developer based in Houston, Texas.",
+    "photosTitle": "Selected photography",
     "photosCtaLabel": "All albums",
-    "writingTitle": "Latest Writing",
+    "writingTitle": "Latest writing",
     "writingCtaLabel": "All blog posts",
     "contactTitle": "Say hello.",
     "contactCtaLabel": "Contact"
