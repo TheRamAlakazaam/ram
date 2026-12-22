@@ -40,15 +40,54 @@
     "tagsAriaLabel": "Tags"
   },
   "home": {
-    "seoDescription": "Explore recent photography, writing, projects, and exhibitions from Houston-based web developer, creative strategist, and photographer Raul Martinez.",
+    "seoDescription": "Explore street photography and architecture by Houston photographer Raul Martinez, along with his work in project management, creative strategy, and web development.",
     "heroTitle": "Raul Martinez",
-    "intro": "Photographer, creative strategist, and web developer based in Houston, Texas.",
+    "intro": "Photographer, project manager, and business owner based in Houston, Texas.",
     "photosTitle": "Selected photography",
     "photosCtaLabel": "All albums",
     "writingTitle": "Latest writing",
     "writingCtaLabel": "All blog posts",
     "contactTitle": "Say hello.",
-    "contactCtaLabel": "Contact"
+    "contactCtaLabel": "Contact",
+    "selectedPhotos": [
+      {
+        "image": "/src/assets/images/chicago-2-1800.webp",
+        "alt": "The curved balconies of Chicago’s Marina City towers against a cloudy sky"
+      },
+      {
+        "image": "/src/assets/images/newyorknotonfilm-1358result.webp",
+        "alt": "Sunlight falls across the storefronts and outdoor tables of Chinatown"
+      },
+      {
+        "image": "/src/assets/images/newyorknotonfilm-1455result.webp",
+        "alt": "A man sits on a park bench in a patch of sunlight"
+      },
+      {
+        "image": "/src/assets/images/newyorknotonfilm-1344result.webp",
+        "alt": "A view toward the skyline from beneath a New York overpass"
+      },
+      {
+        "image": "/src/assets/images/chicago-1-1800.webp",
+        "alt": "A train passes a sunlit building on the elevated tracks in Chicago"
+      },
+      {
+        "image": "/src/assets/images/newyorknotonfilm-1342result.webp",
+        "alt": "Curved glass balconies rise above painted brick in New York"
+      },
+      {
+        "image": "/src/assets/images/newyorknotonfilm-1328result.webp",
+        "alt": "Pedestrians walk beneath a long row of scaffolding"
+      },
+      {
+        "image": "/src/assets/images/newyorknotonfilm-1355result.webp",
+        "alt": "People cross a street in Chinatown beneath a one-way sign"
+      },
+      {
+        "image": "/src/assets/images/newyorknotonfilm-1335result.webp",
+        "alt": "A street vendor stands under a colorful umbrella in New York"
+      }
+    ],
+    "projectsTitle": "Selected projects"
   },
   "writing": {
     "seoTitle": "Blog",
@@ -82,7 +121,7 @@
   },
   "about": {
     "seoTitle": "About",
-    "seoDescription": "Learn about Raul Martinez, his creative practice, selected projects, exhibitions, and current work.",
+    "seoDescription": "Meet Raul Martinez, a Houston photographer, project manager, and business owner working in public art, web development, and creative strategy.",
     "heroEyebrow": "About",
     "summaryTitle": "Summary",
     "summaryEmptyState": "Add an about summary in Pages CMS when you're ready.",
@@ -93,7 +132,7 @@
   },
   "contact": {
     "seoTitle": "Contact",
-    "seoDescription": "Contact Raul Martinez about web development, creative strategy, photography, projects, or collaborations.",
+    "seoDescription": "Contact Raul Martinez about photography, project management, creative strategy, and web development.",
     "eyebrow": "Contact",
     "honeypotLabel": "Leave this empty",
     "nameLabel": "Name",

@@ -1,278 +1,129 @@
-<div class="photo-spotlight" data-photo-spotlight hidden>
-  <button
-    class="photo-spotlight__backdrop"
-    type="button"
-    data-photo-spotlight-close
-    aria-label="Close image spotlight"
-  >
-  </button>
-  <div
-    class="photo-spotlight__dialog"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Image spotlight"
-  >
+<dialog
+  class="photo-spotlight"
+  aria-label="Image spotlight"
+  data-photo-spotlight
+>
+  <div class="photo-spotlight__dialog">
     <button
       class="photo-spotlight__close"
       type="button"
-      data-photo-spotlight-close
-      aria-label="Close image spotlight"
+      aria-label="Close image spotlight">Close</button
     >
-      Close
-    </button>
-    <div class="photo-spotlight__stage" data-photo-spotlight-stage>
+    <div class="photo-spotlight__stage">
       <button
         class="photo-spotlight__nav photo-spotlight__nav--previous"
         type="button"
-        data-photo-spotlight-previous
-        aria-label="Show previous image"
-        hidden
-      >
-      </button>
-      <div class="photo-spotlight__image" data-photo-spotlight-image role="img">
-      </div>
+        aria-label="Show previous image"></button>
+      <div class="photo-spotlight__image" role="img"></div>
       <button
         class="photo-spotlight__nav photo-spotlight__nav--next"
         type="button"
-        data-photo-spotlight-next
-        aria-label="Show next image"
-        hidden
-      >
-      </button>
+        aria-label="Show next image"></button>
     </div>
-    <p class="photo-spotlight__caption meta" data-photo-spotlight-caption></p>
+    <p class="photo-spotlight__caption meta" aria-live="polite">
+      <span></span>
+      <a href="/photography" hidden>All albums</a>
+    </p>
   </div>
-</div>
+</dialog>
 
-<script is:inline>
-  (() => {
-    const spotlight = document.querySelector("[data-photo-spotlight]");
-    const image = document.querySelector("[data-photo-spotlight-image]");
-    const stage = document.querySelector("[data-photo-spotlight-stage]");
-    const caption = document.querySelector("[data-photo-spotlight-caption]");
-    const previousButton = document.querySelector(
-      "[data-photo-spotlight-previous]",
-    );
-    const nextButton = document.querySelector("[data-photo-spotlight-next]");
-    const closeButtons = document.querySelectorAll(
-      "[data-photo-spotlight-close]",
-    );
-    const triggers = Array.from(
-      document.querySelectorAll("[data-spotlight-trigger]"),
-    ).filter((trigger) => trigger instanceof HTMLElement);
+<script>
+  import { onSwipe } from "@/utils/swipe";
 
-    if (
-      !(spotlight instanceof HTMLElement) ||
-      !(image instanceof HTMLElement) ||
-      !(stage instanceof HTMLElement)
-    ) {
-      return;
+  const dialog = document.querySelector<HTMLDialogElement>(
+    "[data-photo-spotlight]",
+  )!;
+  const stage = dialog.querySelector<HTMLElement>(".photo-spotlight__stage")!;
+  const image = stage.querySelector<HTMLElement>(".photo-spotlight__image")!;
+  const caption = dialog.querySelector<HTMLElement>(
+    ".photo-spotlight__caption span",
+  )!;
+  const album = dialog.querySelector<HTMLAnchorElement>("a")!;
+  const triggers = document.querySelectorAll<HTMLElement>(
+    "[data-spotlight-trigger]",
+  );
+  let index = 0;
+
+  const show = (position: number) => {
+    index = (position + triggers.length) % triggers.length;
+    const trigger = triggers[index];
+    const picture = trigger.querySelector("img");
+    const src = trigger.dataset.spotlightSrc || picture?.src;
+    const alt =
+      picture?.alt || trigger.dataset.spotlightLabel || "Selected photograph";
+    image.style.backgroundImage = src ? `url("${src}")` : "";
+    image.setAttribute("aria-label", alt);
+    caption.textContent = alt;
+    album.hidden = !(trigger instanceof HTMLAnchorElement);
+    if (trigger instanceof HTMLAnchorElement) {
+      album.href = trigger.href;
+      album.textContent = `View album · ${trigger.dataset.album}`;
     }
+  };
 
-    let previousFocus = null;
-    let currentIndex = -1;
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchStartTime = 0;
-
-    const updateNavigationState = () => {
-      const hasMultipleImages = triggers.length > 1;
-
-      [previousButton, nextButton].forEach((button) => {
-        if (!(button instanceof HTMLButtonElement)) {
-          return;
-        }
-
-        button.hidden = !hasMultipleImages;
-        button.disabled = !hasMultipleImages;
-      });
-    };
-
-    const closeSpotlight = () => {
-      spotlight.hidden = true;
-      document.body.dataset.spotlightOpen = "false";
-      currentIndex = -1;
-      image.style.backgroundImage = "";
-      image.removeAttribute("aria-label");
-
-      if (caption instanceof HTMLElement) {
-        caption.textContent = "";
-      }
-
-      if (previousFocus instanceof HTMLElement) {
-        previousFocus.focus();
-      }
-    };
-
-    const renderSpotlightImage = (trigger) => {
-      const picture = trigger.querySelector("img");
-      const imageUrl =
-        trigger.dataset.spotlightSrc ||
-        (picture instanceof HTMLImageElement
-          ? picture.currentSrc || picture.src
-          : "");
-      const imageAlt =
-        (picture instanceof HTMLImageElement ? picture.alt : "") ||
-        trigger.dataset.spotlightLabel ||
-        "Selected image";
-
-      if (!imageUrl) {
-        return false;
-      }
-
-      image.style.backgroundImage = `url("${imageUrl}")`;
-      image.setAttribute("aria-label", imageAlt);
-
-      if (caption instanceof HTMLElement) {
-        caption.textContent = imageAlt;
-      }
-
-      return true;
-    };
-
-    const openSpotlight = (trigger) => {
-      const triggerIndex = triggers.indexOf(trigger);
-
-      if (triggerIndex < 0 || !renderSpotlightImage(trigger)) {
+  triggers.forEach((trigger, i) => {
+    trigger.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
         return;
-      }
-
-      previousFocus =
-        document.activeElement instanceof HTMLElement
-          ? document.activeElement
-          : null;
-      currentIndex = triggerIndex;
-      updateNavigationState();
-      spotlight.hidden = false;
+      event.preventDefault();
+      show(i);
+      dialog.showModal();
       document.body.dataset.spotlightOpen = "true";
-      spotlight.querySelector(".photo-spotlight__close")?.focus();
-    };
-
-    const showAdjacentImage = (direction) => {
-      if (spotlight.hidden || triggers.length < 2 || currentIndex < 0) {
-        return;
-      }
-
-      const nextIndex =
-        (currentIndex + direction + triggers.length) % triggers.length;
-
-      if (renderSpotlightImage(triggers[nextIndex])) {
-        currentIndex = nextIndex;
-      }
-    };
-
-    const resetTouch = () => {
-      touchStartX = 0;
-      touchStartY = 0;
-      touchStartTime = 0;
-    };
-
-    triggers.forEach((trigger) => {
-      trigger.addEventListener("click", () => openSpotlight(trigger));
     });
-
-    closeButtons.forEach((button) => {
-      button.addEventListener("click", closeSpotlight);
-    });
-
-    if (previousButton instanceof HTMLButtonElement) {
-      previousButton.addEventListener("click", () => showAdjacentImage(-1));
+  });
+  dialog.addEventListener("close", () => {
+    document.body.dataset.spotlightOpen = "false";
+    image.style.backgroundImage = "";
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog
+    .querySelector(".photo-spotlight__close")
+    ?.addEventListener("click", () => dialog.close());
+  stage.querySelectorAll<HTMLButtonElement>("button").forEach((button, i) => {
+    button.hidden = triggers.length < 2;
+    button.addEventListener("click", () => show(index + (i ? 1 : -1)));
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      show(index + (event.key === "ArrowRight" ? 1 : -1));
     }
-
-    if (nextButton instanceof HTMLButtonElement) {
-      nextButton.addEventListener("click", () => showAdjacentImage(1));
-    }
-
-    stage.addEventListener(
-      "touchstart",
-      (event) => {
-        if (event.touches.length !== 1 || triggers.length < 2) {
-          resetTouch();
-          return;
-        }
-
-        const touch = event.touches[0];
-
-        touchStartX = touch.clientX;
-        touchStartY = touch.clientY;
-        touchStartTime = Date.now();
-      },
-      { passive: true },
-    );
-
-    stage.addEventListener(
-      "touchend",
-      (event) => {
-        if (!touchStartTime || event.changedTouches.length === 0) {
-          return;
-        }
-
-        const touch = event.changedTouches[0];
-        const deltaX = touch.clientX - touchStartX;
-        const deltaY = touch.clientY - touchStartY;
-        const elapsed = Date.now() - touchStartTime;
-        const isHorizontalSwipe =
-          Math.abs(deltaX) > 44 &&
-          Math.abs(deltaX) > Math.abs(deltaY) * 1.2 &&
-          elapsed < 900;
-
-        if (isHorizontalSwipe) {
-          event.preventDefault();
-          showAdjacentImage(deltaX < 0 ? 1 : -1);
-        }
-
-        resetTouch();
-      },
-      { passive: false },
-    );
-
-    stage.addEventListener("touchcancel", resetTouch);
-
-    document.addEventListener("keydown", (event) => {
-      if (spotlight.hidden) {
-        return;
-      }
-
-      if (event.key === "Escape") {
-        closeSpotlight();
-        return;
-      }
-
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        showAdjacentImage(-1);
-        return;
-      }
-
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        showAdjacentImage(1);
-      }
-    });
-  })();
+  });
+  onSwipe(stage, (step) => show(index + step));
 </script>
 
 <style>
-  .photo-spotlight[hidden] {
-    display: none;
-  }
-
   .photo-spotlight {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    display: grid;
-    place-items: center;
-    padding: var(--page-gutter);
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    border: none;
+    padding: clamp(0.75rem, 2vh, 2rem);
+    background: transparent;
     overscroll-behavior: contain;
   }
 
-  .photo-spotlight__backdrop {
-    position: absolute;
-    inset: 0;
-    border: 0;
-    background: rgba(17, 17, 17, 0.88);
-    cursor: zoom-out;
+  .photo-spotlight[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  .photo-spotlight::backdrop {
+    background: #101010;
+  }
+  .photo-spotlight :focus-visible {
+    outline-color: white;
+  }
+  .photo-spotlight__caption a {
+    color: white;
+    display: block;
+    text-underline-offset: 0.24em;
+  }
+  .photo-spotlight__caption a[hidden] {
+    display: none;
   }
 
   .photo-spotlight__dialog {
@@ -280,8 +131,7 @@
     z-index: 1;
     display: grid;
     gap: 0.75rem;
-    width: min(100%, 1120px);
-    max-height: calc(100svh - var(--page-gutter) - var(--page-gutter));
+    width: min(100%, 1600px);
   }
 
   .photo-spotlight__close {
@@ -299,13 +149,12 @@
   .photo-spotlight__stage {
     position: relative;
     display: grid;
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
     user-select: none;
   }
 
   .photo-spotlight__image {
-    min-height: min(74svh, 820px);
-    border-radius: 8px;
+    height: max(8rem, calc(100dvh - 12rem));
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
@@ -387,22 +236,25 @@
       padding: 0.55rem 0.85rem;
     }
 
+    .photo-spotlight__stage {
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
     .photo-spotlight__image {
-      min-height: min(68svh, 620px);
+      grid-area: 1 / 1 / 2 / -1;
+      height: max(8rem, calc(100dvh - 17rem));
     }
 
     .photo-spotlight__nav {
+      position: static;
+      transform: none;
       width: 3rem;
       height: 3rem;
-      background: rgba(17, 17, 17, 0.58);
     }
 
     .photo-spotlight__nav--previous {
-      left: 0.6rem;
-    }
-
-    .photo-spotlight__nav--next {
-      right: 0.6rem;
+      justify-self: end;
     }
   }
 </style>

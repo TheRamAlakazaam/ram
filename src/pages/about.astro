@@ -47,7 +47,7 @@ const hasSummary = siteConfig.summary.trim().length > 0;
         }
       </section>
 
-      <section class="about-section panel">
+      <section class="about-section panel" id="projects">
         <div class="about-section__head">
           <h2>{aboutCopy.projectsTitle}</h2>
         </div>
@@ -62,6 +62,22 @@ const hasSummary = siteConfig.summary.trim().length > 0;
                       {project.title} <Arrow />
                     </h3>
                     <p>{project.description}</p>
+                    {project.role && (
+                      <p>
+                        <strong>My role</strong> {project.role}
+                      </p>
+                    )}
+                    {project.responsibilities && (
+                      <p>
+                        <strong>What I managed</strong>{" "}
+                        {project.responsibilities}
+                      </p>
+                    )}
+                    {project.outcome && (
+                      <p>
+                        <strong>Outcome</strong> {project.outcome}
+                      </p>
+                    )}
                   </div>
                   {project.status && <span class="meta">{project.status}</span>}
                 </a>
@@ -141,7 +157,19 @@ const hasSummary = siteConfig.summary.trim().length > 0;
     border-radius: 50%;
   }
 
+  #projects {
+    scroll-margin-top: 1.5rem;
+  }
+  .about-item p + p {
+    margin-top: 0.75rem;
+  }
+  .about-item strong {
+    color: var(--ink);
+    margin-right: 0.35em;
+  }
+
   .about-summary .lede {
+    white-space: pre-line;
     max-width: none;
     color: var(--ink);
     font-size: clamp(1.06rem, 1.38vw, 1.35rem);

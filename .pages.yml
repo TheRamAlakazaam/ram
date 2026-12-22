@@ -81,6 +81,18 @@ content:
             label: Status
             type: string
             required: false
+          - name: role
+            label: My role
+            type: string
+            required: false
+          - name: responsibilities
+            label: What I managed
+            type: text
+            required: false
+          - name: outcome
+            label: Project outcome
+            type: text
+            required: false
       - name: artCv
         label: Selected CV
         type: object
@@ -183,6 +195,23 @@ content:
           - name: intro
             label: Homepage introduction
             type: text
+          - name: selectedPhotos
+            label: Selected photographs (in groups of three)
+            type: object
+            list: true
+            required: false
+            fields:
+              - name: image
+                label: Image from a published album
+                type: image
+                options:
+                  media: images
+              - name: alt
+                label: Description of the photograph
+                type: string
+          - name: projectsTitle
+            label: Projects section title
+            type: string
           - name: photosTitle
             label: Photos section title
             type: string

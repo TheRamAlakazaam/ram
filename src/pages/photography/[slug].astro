@@ -54,7 +54,7 @@ async function getSpotlightSrc(src?: string) {
   const importedImage = (await imageImport()).default;
   const spotlightImage = await getImage({
     src: importedImage,
-    width: Math.min(1200, importedImage.width),
+    width: Math.min(1800, importedImage.width),
     format: "webp",
   });
 

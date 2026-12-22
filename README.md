@@ -58,6 +58,18 @@ include:
 
 The `/photography` page lists albums, and each album page renders the gallery.
 
+## Homepage and project details
+
+In Pages CMS, open **Pages And Navigation → Home Page → Selected photographs**.
+Choose photos already in an album and add a description for each one. The
+homepage shows them in groups of three. The second image in each group is
+the wide central image on desktop and the top image on mobile. If the selection
+is empty, the gallery uses up to nine photos from the most recent albums.
+
+The homepage features the first two entries in **Site Settings → Project links**.
+Add a role, responsibilities, and an outcome when you have details to share.
+The Projects section on About hides each field until it has content.
+
 ## Contact Form
 
 The contact form posts directly to Web3Forms from the browser.

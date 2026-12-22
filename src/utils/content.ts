@@ -13,6 +13,7 @@ export function sortByDateDesc<T extends EntryWithDate>(entries: T[]) {
 
 export function formatDate(date: Date) {
   return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
     month: "long",
     day: "numeric",
     year: "numeric",

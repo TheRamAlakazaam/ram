@@ -1,11 +1,17 @@
 {
-  "name": "TheRamAlakazaam",
-  "defaultTitle": "Raul Martinez | Web Developer, Creative Strategist, Photographer",
-  "description": "Raul Martinez is a Houston-based web developer, creative strategist, and photographer sharing recent photography, writing, selected projects, and exhibitions.",
-  "defaultSocialImage": "/og.png",
-  "summary": "Raul Martinez is a Houston-based web developer, creative strategist, and photographer working across digital experiences, public art, and community storytelling. His photographic practice is rooted in observation and presence, moving through environments intuitively without staging or direction while attending to candid gestures, architecture, and landscapes where time feels expansive. Through subtle, minimally edited images, Martinez preserves quiet encounters with place and invites viewers to share in the experience of being present.",
+  "name": "Raul Martinez",
+  "defaultTitle": "Raul Martinez | Houston Photographer & Project Manager",
+  "description": "Raul Martinez is a Houston photographer, project manager, and business owner working across public art, digital experiences, and community storytelling.",
+  "defaultSocialImage": "/src/assets/images/newyorknotonfilm-1358result.webp",
+  "summary": "I’m a photographer based in Houston, Texas. On the street, I look for small gestures and the way light falls on buildings. I work without staging or directing the people I photograph, and I keep the edits light.\n\nI also run a business and manage creative projects. My work brings together web development, creative strategy, and storytelling for public art and community programs.",
   "location": "Houston, Texas",
-  "roles": ["Web Developer", "Creative Strategist", "Photographer"],
+  "roles": [
+    "Photographer",
+    "Project Manager",
+    "Business Owner",
+    "Creative Strategist",
+    "Web Developer"
+  ],
   "tools": [
     "Astro",
     "TypeScript",
@@ -27,7 +33,9 @@
     "notes",
     "Astro",
     "TypeScript",
-    "Houston"
+    "Houston",
+    "project management",
+    "business owner"
   ],
   "social": {
     "instagram": "https://www.instagram.com/theramalakazaam/",
@@ -37,13 +45,13 @@
   "projects": [
     {
       "title": "DUALSTREETS LLC",
-      "description": "Houston-based artist DUAL creating murals that elevate spaces and brand identities.",
+      "description": "Murals and site-specific artwork by Houston artist DUAL.",
       "href": "https://dualstreets.com/",
       "status": "2023 - Present"
     },
     {
       "title": "Array Studio",
-      "description": "Public art and impact program marketing agency growing public programs through storytelling.",
+      "description": "Creative strategy and storytelling for public art and community programs.",
       "href": "https://www.instagram.com/wearearraystudio/",
       "status": "2026 - Present"
     }

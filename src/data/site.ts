@@ -21,6 +21,9 @@ type SiteProfile = {
     description: string;
     href: string;
     status?: string;
+    role?: string;
+    responsibilities?: string;
+    outcome?: string;
   }>;
   artCv: Array<{
     year: string;
@@ -61,6 +64,8 @@ type PageCopy = {
     seoDescription: string;
     heroTitle: string;
     intro: string;
+    selectedPhotos?: Array<{ image: string; alt: string }>;
+    projectsTitle: string;
     photosTitle: string;
     photosCtaLabel: string;
     writingTitle: string;
@@ -167,6 +172,11 @@ const normalizedProfile: SiteProfile = {
         .map((project) => ({
           ...project,
           status: hasText(project.status) ? project.status : undefined,
+          role: hasText(project.role) ? project.role : undefined,
+          responsibilities: hasText(project.responsibilities)
+            ? project.responsibilities
+            : undefined,
+          outcome: hasText(project.outcome) ? project.outcome : undefined,
         }))
     : [],
   artCv: Array.isArray(profile.artCv)
